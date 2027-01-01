@@ -19,17 +19,25 @@ h1{font-size:1.15rem;font-weight:600}
 .card{width:100%;background:rgba(255,255,255,.94);border:1px solid #ece5d3;border-radius:24px;padding:14px;box-shadow:0 12px 32px rgba(70,50,0,.09)}
 .stars{color:#e8a800;font-size:1.5rem;letter-spacing:5px;line-height:1.1}
 .chips{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
-.chips button{min-height:42px;border:1px solid #e4ddcb;border-radius:99px;background:#fff;font:inherit;font-size:.93rem;color:inherit;cursor:pointer}
+.chips button{min-height:42px;border:1px solid #e4ddcb;border-radius:99px;background:#fff;font:inherit;font-size:.93rem;color:inherit;cursor:pointer;touch-action:manipulation;padding:0 10px}
 .chips button[aria-pressed=true]{background:#151515;border-color:#151515;color:#fff}
-textarea{display:block;width:100%;height:76px;resize:none;border:1px solid #e4ddcb;border-radius:14px;padding:9px 12px;font:inherit;font-size:1rem;line-height:1.35;color:inherit;background:#fff;margin-bottom:10px}
-.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;border:0;border-radius:16px;font:inherit;font-weight:700;font-size:1.05rem;text-decoration:none;cursor:pointer}
+.preview-meta{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;min-height:30px;text-align:left}
+.preview-label{font-size:.82rem;font-weight:600;color:#3d382e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1 1 auto}
+.meta-actions{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.mini-btn{min-height:30px;padding:0 11px;border:1px solid #dcd3be;border-radius:99px;background:#fdfaf2;color:#151515;font:inherit;font-size:.78rem;font-weight:600;cursor:pointer;touch-action:manipulation}
+.mini-btn:active{background:#ece5d3}
+.mini-btn:disabled{opacity:.45;cursor:not-allowed}
+textarea{display:block;width:100%;height:96px;resize:none;border:1px solid #e4ddcb;border-radius:14px;padding:9px 12px;font:inherit;font-size:.95rem;line-height:1.38;color:inherit;background:#fff;margin-bottom:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;border:0;border-radius:16px;font:inherit;font-weight:700;font-size:1.05rem;text-decoration:none;cursor:pointer;touch-action:manipulation}
 #google{background:#151515;color:#fff}
 #status{font-size:.85rem;color:#555;margin-top:7px;min-height:2.5em;line-height:1.25}
+#status.is-success{color:#156f3a;font-weight:600}
+#status.is-error{color:#b42318;font-weight:600}
 .insta{color:#fff;background:linear-gradient(45deg,#f58529 0%,#dd2a7b 45%,#8134af 75%,#515bd4 100%);text-shadow:0 1px 2px rgba(0,0,0,.35)}
 footer{font-size:.76rem;color:#6a6458;line-height:1.5}
 footer a{color:inherit}
 :focus-visible{outline:3px solid #1a5fd0;outline-offset:2px}
-@media (max-height:700px){img{height:clamp(84px,17dvh,120px)}main{gap:6px;padding-block:6px}.card{padding:10px}.stars{display:none}.chips{margin-top:0}.chips button{min-height:36px}textarea{height:58px;margin-bottom:8px}.btn{min-height:46px}}
+@media (max-height:700px){img{height:clamp(84px,17dvh,120px)}main{gap:6px;padding-block:6px}.card{padding:10px}.stars{display:none}.chips{margin-top:0}.chips button{min-height:36px}textarea{height:76px;margin-bottom:8px}.btn{min-height:46px}}
 </style>
 </head>
 <body>
@@ -38,15 +46,22 @@ footer a{color:inherit}
 <h1>How was your visit?</h1>
 <section class="card">
 <div class="stars" aria-hidden="true">★★★★★</div>
-<div class="chips" role="group" aria-label="Review suggestions">
-<button type="button" aria-pressed="false" data-r="Friendly and helpful staff at MUSIC HOUSE, Puri.">Helpful staff</button>
-<button type="button" aria-pressed="false" data-r="I liked the sound system products at MUSIC HOUSE, Puri.">Good products</button>
-<button type="button" aria-pressed="false" data-r="Good service at MUSIC HOUSE, Puri. My experience was smooth.">Good service</button>
-<button type="button" aria-pressed="false" data-r="I got clear guidance at MUSIC HOUSE, Puri.">Clear guidance</button>
+<div class="chips" role="group" aria-label="Review preset categories">
+<button type="button" aria-pressed="false" data-category="helpfulStaff">Helpful Staff</button>
+<button type="button" aria-pressed="false" data-category="goodProducts">Good Products</button>
+<button type="button" aria-pressed="false" data-category="goodService">Good Service</button>
+<button type="button" aria-pressed="false" data-category="clearGuidance">Clear Guidance</button>
 </div>
-<textarea id="text" aria-label="Your review" placeholder="Tap an option above or write your own"></textarea>
+<div class="preview-meta">
+<span class="preview-label" id="preview-category">Selected: None</span>
+<div class="meta-actions">
+<button type="button" class="mini-btn" id="next-btn" aria-label="Show another review" disabled>Next ↻</button>
+<button type="button" class="mini-btn" id="copy-btn" aria-label="Copy displayed review">Copy</button>
+</div>
+</div>
+<textarea id="text" aria-label="Your review" placeholder="Tap a preset above to pick &amp; copy a review instantly, or write your own"></textarea>
 <button type="button" class="btn" id="google">Review on Google</button>
-<p id="status" role="status">Your text will be copied. On Google, choose your stars, paste and post.</p>
+<p id="status" role="status" aria-live="polite">Tap any preset above — it copies automatically for Google.</p>
 </section>
 <a class="btn insta" href="https://www.instagram.com/musichouse.puri/" target="_blank" rel="noopener">
 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" stroke="none"/></svg>
@@ -54,19 +69,251 @@ Follow on Instagram</a>
 <footer>Balagandi, Grand Road, Near Majana Jaga, Puri – 752001<br><a href="https://maps.app.goo.gl/Tuv9bQrDE9oo7yYm6" target="_blank" rel="noopener">View on Google Maps</a></footer>
 </main>
 <script>
-var box=document.getElementById('text'),st=document.getElementById('status'),chips=document.querySelectorAll('.chips button');
-chips.forEach(function(b){b.onclick=function(){
- chips.forEach(function(x){x.setAttribute('aria-pressed',x===b)});box.value=b.dataset.r}});
-document.getElementById('google').onclick=function(){
- var btn=this,t=box.value.trim();
- if(t){
-  var ok=false;box.select();try{ok=document.execCommand('copy')}catch(e){}box.blur();btn.focus({preventScroll:true});
-  var yes=function(){st.textContent='✓ Copied. On Google, choose your stars, paste and post.'},no=function(){st.textContent='Could not copy. Press and hold your text to copy it.'};
-  if(ok)yes();else if(navigator.clipboard)navigator.clipboard.writeText(t).then(yes,no);else no();
- }
- window.open('https://maps.app.goo.gl/Tuv9bQrDE9oo7yYm6','_blank','noopener');
-};
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+(function(){
+  'use strict';
+
+  var STORAGE_PREFIX = 'mh_review_deck_v2_';
+
+  var REVIEW_DATABASE = {
+    helpfulStaff: {
+      label: 'Helpful Staff',
+      reviews: [
+        { lang: 'English 1', text: 'Really impressed with the staff! They were polite and helped me find exactly what I was looking for. Very nice experience.' },
+        { lang: 'English 2', text: 'Visited Music House recently. The staff took time to show different options and explained the differences without rushing me. Appreciate their patience and support.' },
+        { lang: 'Hinglish', text: 'Staff bahut achhe hain yahan. Maine sirf enquiry karne ke liye visit kiya tha, lekin unhone itne achhe se sab explain kiya. Behaviour bhi bahut friendly tha.' },
+        { lang: 'Odia 1', text: 'Mu Music House ku jaithili speaker bishayare pachariba pain. Staff mane bahut sundar bhabare bujhaile. Koun product nele bhala haba sethire help kale. Dhanyabad.' },
+        { lang: 'Odia 2', text: 'Bahut bhala experience. Staff nka katha kahiba style au customer ku handle kariba bahut bhala lagila. Kichi pacharile birakta na hei sabu bujhaanti. Definitely bhala shop.' }
+      ]
+    },
+    goodProducts: {
+      label: 'Good Products',
+      reviews: [
+        { lang: 'English 1', text: 'Good quality products with genuine brands. The sound quality of the speakers is really impressive. Happy with my purchase!' },
+        { lang: 'English 2', text: 'Nice collection of electronics and sound systems. They have different options for different budgets. Quality and variety both are good.' },
+        { lang: 'Hinglish', text: 'Products ki quality kaafi achhi hai. Maine speaker liya aur sound output expectations se bhi better hai. Overall paisa vasool product!' },
+        { lang: 'Odia 1', text: 'Music House re bahut bhala bhala branded product miluchi. Speaker ra sound quality bahut badhia. Product quality re mu bahut khusi.' },
+        { lang: 'Odia 2', text: 'Ethare bibhinna type ra speaker au sound system available achhi. Nijara budget hisabare bhala product choose kari heba. Collection bahut badhia.' }
+      ]
+    },
+    goodService: {
+      label: 'Good Service',
+      reviews: [
+        { lang: 'English 1', text: 'Excellent service! Everything was handled professionally and the staff made sure I was satisfied. Definitely a good place to shop.' },
+        { lang: 'English 2', text: 'Very smooth and hassle-free experience. They provide proper guidance and take good care of their customers. Really appreciate the service.' },
+        { lang: 'Hinglish', text: 'Service ekdum mast hai. Product lene se lekar uske baare me samjhane tak sab kuch achhe se kiya. Customer satisfaction ko importance dete hain.' },
+        { lang: 'Odia 1', text: 'Music House ra service bahut bhala. Customer mananka samasya ku gurutwa dianti au bhalabhabe samadhan karibaku chesta karanti. Bahut khusi heli.' },
+        { lang: 'Odia 2', text: 'Ethare service pain mu bahut satisfied. Staff mane bhala bhabare katha huanti au customer nka darkar bujhi sahajya karanti. Bahut bhala experience.' }
+      ]
+    },
+    clearGuidance: {
+      label: 'Clear Guidance',
+      reviews: [
+        { lang: 'English 1', text: 'Really appreciate the way they explain everything. They make sure you understand the product before making a decision. Very helpful!' },
+        { lang: 'English 2', text: 'I was confused about which speaker to buy, but the staff explained the features and differences clearly. That made my decision much easier.' },
+        { lang: 'Hinglish', text: 'Mujhe products ke features ke baare me zyada knowledge nahi thi, lekin yahan staff ne sab kuch simple language me samjhaya. Koi confusion nahi raha.' },
+        { lang: 'Odia 1', text: 'Keun speaker neba bhala haba boli mu confused thili. Kintu staff mane sabu model ra features au difference bhalabhabe bujhaile. Bahut helpful.' },
+        { lang: 'Odia 2', text: 'Product kiniba purbaru sabu details clear bhabare bujhaidele. Keun product kahinki bhala heba seta madhya explain kale. Customer mananku bhala guidance dianti.' }
+      ]
+    }
+  };
+
+  var memoryDecks = {};
+
+  function randomInt(max) {
+    if (window.crypto && window.crypto.getRandomValues) {
+      var arr = new Uint32Array(1);
+      window.crypto.getRandomValues(arr);
+      return arr[0] % max;
+    }
+    return Math.floor(Math.random() * max);
+  }
+
+  function createShuffledIndices(count, avoidFirstIdx) {
+    var indices = [];
+    for (var i = 0; i < count; i++) indices.push(i);
+    for (var j = indices.length - 1; j > 0; j--) {
+      var k = randomInt(j + 1);
+      var tmp = indices[j];
+      indices[j] = indices[k];
+      indices[k] = tmp;
+    }
+    if (count > 1 && avoidFirstIdx !== -1 && indices[0] === avoidFirstIdx) {
+      var swapAt = 1 + randomInt(count - 1);
+      var tmp2 = indices[0];
+      indices[0] = indices[swapAt];
+      indices[swapAt] = tmp2;
+    }
+    return indices;
+  }
+
+  function loadDeckState(key, count) {
+    // Rotate starting position across time buckets so new devices don't always start identically
+    var initialAvoid = Math.floor(Date.now() / 60000) % count;
+    var fallback = { queue: createShuffledIndices(count, initialAvoid), lastIdx: -1 };
+    try {
+      var raw = window.localStorage.getItem(STORAGE_PREFIX + key);
+      if (!raw) return fallback;
+      var parsed = JSON.parse(raw);
+      if (!parsed || !Array.isArray(parsed.queue)) return fallback;
+      var cleanQueue = parsed.queue.filter(function(idx) {
+        return typeof idx === 'number' && idx >= 0 && idx < count;
+      });
+      var lastIdx = (typeof parsed.lastIdx === 'number' && parsed.lastIdx >= 0 && parsed.lastIdx < count)
+        ? parsed.lastIdx : -1;
+      return { queue: cleanQueue, lastIdx: lastIdx };
+    } catch (e) {
+      return memoryDecks[key] || fallback;
+    }
+  }
+
+  function saveDeckState(key, state) {
+    memoryDecks[key] = state;
+    try {
+      window.localStorage.setItem(STORAGE_PREFIX + key, JSON.stringify(state));
+    } catch (e) {}
+  }
+
+  function pickNextReviewIndex(key, count) {
+    var state = loadDeckState(key, count);
+    if (!state.queue.length) {
+      state.queue = createShuffledIndices(count, state.lastIdx);
+    }
+    var chosenIdx = state.queue.shift();
+    state.lastIdx = chosenIdx;
+    saveDeckState(key, state);
+    return chosenIdx;
+  }
+
+  var box = document.getElementById('text');
+  var st = document.getElementById('status');
+  var previewLabel = document.getElementById('preview-category');
+  var nextBtn = document.getElementById('next-btn');
+  var copyBtn = document.getElementById('copy-btn');
+  var googleBtn = document.getElementById('google');
+  var chips = document.querySelectorAll('.chips button');
+  var activeCategoryKey = null;
+
+  function setStatus(msg, type) {
+    st.textContent = msg;
+    st.className = type ? 'is-' + type : '';
+  }
+
+  function copyToClipboard(text, onSuccess, onError) {
+    if (!text) {
+      onError('No review text to copy. Select a preset or type a review first.');
+      return;
+    }
+
+    function fallbackExecCommand() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '0';
+        ta.style.left = '-9999px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) {
+          onSuccess();
+        } else {
+          onError('Clipboard copy failed. Press and hold the review box to copy manually.');
+        }
+      } catch (err) {
+        onError('Clipboard permission denied. Press and hold the review box to copy manually.');
+      }
+    }
+
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      navigator.clipboard.writeText(text).then(
+        function() { onSuccess(); },
+        function() { fallbackExecCommand(); }
+      );
+    } else {
+      fallbackExecCommand();
+    }
+  }
+
+  function selectAndCopyFromCategory(key) {
+    var cat = REVIEW_DATABASE[key];
+    if (!cat || !cat.reviews.length) return;
+
+    var chosenIdx = pickNextReviewIndex(key, cat.reviews.length);
+    activeCategoryKey = key;
+    nextBtn.disabled = false;
+
+    var chosen = cat.reviews[chosenIdx];
+    box.value = chosen.text;
+    previewLabel.textContent = cat.label + ' · ' + chosen.lang;
+
+    copyToClipboard(
+      chosen.text,
+      function() { setStatus('Review copied successfully!', 'success'); },
+      function(errMsg) { setStatus(errMsg, 'error'); }
+    );
+  }
+
+  chips.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var key = btn.dataset.category;
+      chips.forEach(function(x) {
+        x.setAttribute('aria-pressed', x === btn ? 'true' : 'false');
+      });
+      selectAndCopyFromCategory(key);
+    });
+  });
+
+  nextBtn.addEventListener('click', function() {
+    if (!activeCategoryKey) return;
+    selectAndCopyFromCategory(activeCategoryKey);
+  });
+
+  copyBtn.addEventListener('click', function() {
+    var current = box.value.trim();
+    copyToClipboard(
+      current,
+      function() { setStatus('Review copied successfully!', 'success'); },
+      function(errMsg) { setStatus(errMsg, 'error'); }
+    );
+  });
+
+  box.addEventListener('input', function() {
+    if (!activeCategoryKey) {
+      previewLabel.textContent = 'Selected: Custom Review';
+    }
+  });
+
+  googleBtn.addEventListener('click', function() {
+    var t = box.value.trim();
+    var openMaps = function() {
+      window.open('https://maps.app.goo.gl/Tuv9bQrDE9oo7yYm6', '_blank', 'noopener');
+    };
+    if (t) {
+      copyToClipboard(
+        t,
+        function() {
+          setStatus('Review copied successfully! On Google, choose your stars, paste and post.', 'success');
+          openMaps();
+        },
+        function() {
+          setStatus('Could not copy. Press and hold your text to copy it.', 'error');
+          openMaps();
+        }
+      );
+    } else {
+      openMaps();
+    }
+  });
+
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js');
+  }
+})();
 </script>
 </body>
 </html>
