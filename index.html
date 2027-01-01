@@ -2,142 +2,71 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#ffffff">
-<title>MUSIC HOUSE | Quick Review</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MUSIC HOUSE, Puri | Review &amp; Follow</title>
+<meta name="description" content="Review MUSIC HOUSE, Puri on Google and follow us on Instagram.">
+<meta name="theme-color" content="#fbf8f0">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
-:root{--ink:#111;--muted:#555;--line:#d8d8d8;--soft:#f5f5f5}
-*{box-sizing:border-box}
-body{margin:0;background:#fff;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
-main{width:min(100% - 28px,560px);margin:22px auto 30px}
-header{text-align:center;padding:10px 8px 18px}
-.logo{width:118px;height:118px;object-fit:contain;display:block;margin:0 auto 10px}
-.brand{font-size:30px;letter-spacing:1.6px;font-weight:800;margin:0}
-.tagline{font-size:11px;letter-spacing:2px;color:#555;margin:7px 0 0}
-h1{font-size:23px;text-align:center;margin:18px 0 7px}
-.sub{text-align:center;color:var(--muted);font-size:14px;line-height:1.5;margin:0 auto 20px}
-.panel{border:1px solid var(--line);border-radius:15px;padding:17px;margin:14px 0}
-.section-title{font-weight:800;font-size:16px;margin:0 0 12px}
-.stars{display:flex;justify-content:center;gap:9px;margin:8px 0 4px}
-.star{border:1px solid var(--line);background:#fff;border-radius:10px;width:52px;height:52px;font-size:29px;color:#777;cursor:pointer}
-.star[aria-pressed="true"]{border:2px solid #111;color:#111;background:#f1f1f1}
-.hint{text-align:center;color:#666;font-size:12px;margin:8px 0 0}
-.presets{display:grid;gap:9px}
-.preset{width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:11px;padding:13px 14px;font-size:14px;line-height:1.45;color:#111;cursor:pointer}
-.preset[aria-pressed="true"]{border:2px solid #111;background:#f7f7f7;padding:12px 13px}
-.preset .check{float:right;font-weight:bold;margin-left:8px}
-.actions{display:grid;gap:10px;margin-top:15px}
-button.action{border:0;border-radius:11px;padding:15px 16px;font-size:15px;font-weight:800;cursor:pointer}
-.primary{background:#111;color:#fff}
-.secondary{background:#eee;color:#111}
-.note{font-size:12px;color:#555;line-height:1.5;margin:12px 2px 0}
-.social{display:grid;gap:10px}
-.social a{display:block;text-decoration:none;text-align:center;padding:14px;border:1px solid #111;border-radius:11px;color:#111;font-weight:800}
-footer{text-align:center;color:#555;font-size:12px;line-height:1.6;margin-top:22px}
-#status{font-size:12px;text-align:center;color:#333;min-height:18px;margin-top:8px}
-@media(min-width:520px){main{margin-top:32px}.panel{padding:20px}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#151515;min-height:100vh;min-height:100dvh;display:flex;
+background:radial-gradient(circle at 50% 18%,#fff 0,rgba(255,255,255,0) 45%),repeating-radial-gradient(circle at 50% 18%,transparent 0 42px,rgba(184,134,11,.16) 42px 43.5px),linear-gradient(#fdfaf2,#efe5cc) #fbf8f0}
+main{width:100%;max-width:420px;margin:auto;padding:10px 18px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+img{height:clamp(96px,24vh,210px);height:clamp(96px,24dvh,210px);width:auto;max-width:100%}
+h1{font-size:1.15rem;font-weight:600}
+.card{width:100%;background:rgba(255,255,255,.94);border:1px solid #ece5d3;border-radius:24px;padding:14px;box-shadow:0 12px 32px rgba(70,50,0,.09)}
+.stars{color:#e8a800;font-size:1.5rem;letter-spacing:5px;line-height:1.1}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.chips button{min-height:42px;border:1px solid #e4ddcb;border-radius:99px;background:#fff;font:inherit;font-size:.93rem;color:inherit;cursor:pointer}
+.chips button[aria-pressed=true]{background:#151515;border-color:#151515;color:#fff}
+textarea{display:block;width:100%;height:76px;resize:none;border:1px solid #e4ddcb;border-radius:14px;padding:9px 12px;font:inherit;font-size:1rem;line-height:1.35;color:inherit;background:#fff;margin-bottom:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;border:0;border-radius:16px;font:inherit;font-weight:700;font-size:1.05rem;text-decoration:none;cursor:pointer}
+#google{background:#151515;color:#fff}
+#status{font-size:.85rem;color:#555;margin-top:7px;min-height:2.5em;line-height:1.25}
+.insta{color:#fff;background:linear-gradient(45deg,#f58529 0%,#dd2a7b 45%,#8134af 75%,#515bd4 100%);text-shadow:0 1px 2px rgba(0,0,0,.35)}
+footer{font-size:.76rem;color:#6a6458;line-height:1.5}
+footer a{color:inherit}
+:focus-visible{outline:3px solid #1a5fd0;outline-offset:2px}
+@media (max-height:700px){img{height:clamp(84px,17dvh,120px)}main{gap:6px;padding-block:6px}.card{padding:10px}.stars{display:none}.chips{margin-top:0}.chips button{min-height:36px}textarea{height:58px;margin-bottom:8px}.btn{min-height:46px}}
 </style>
 </head>
 <body>
 <main>
-<header>
-<img class="logo" src="music-house-logo.jpg" alt="MUSIC HOUSE logo" onerror="this.style.display='none'">
-<p class="brand">MUSIC HOUSE</p>
-<p class="tagline">SOUND THAT MOVES YOU</p>
-</header>
-<h1>Thank you for visiting!</h1>
-<p class="sub">Share your genuine experience with us. Choose a rating and, if you like, a ready-made review.</p>
-
-<section class="panel" aria-label="Choose rating">
-<p class="section-title">1. Choose your rating</p>
-<div class="stars" role="group" aria-label="Rating">
-<button class="star" type="button" data-rating="1" aria-label="1 star" aria-pressed="false">★</button>
-<button class="star" type="button" data-rating="2" aria-label="2 stars" aria-pressed="false">★</button>
-<button class="star" type="button" data-rating="3" aria-label="3 stars" aria-pressed="false">★</button>
-<button class="star" type="button" data-rating="4" aria-label="4 stars" aria-pressed="false">★</button>
-<button class="star" type="button" data-rating="5" aria-label="5 stars" aria-pressed="false">★</button>
+<img src="logo.webp" width="720" height="712" alt="MUSIC HOUSE - Sound That Moves You" fetchpriority="high">
+<h1>How was your visit?</h1>
+<section class="card">
+<div class="stars" aria-hidden="true">★★★★★</div>
+<div class="chips" role="group" aria-label="Review suggestions">
+<button type="button" aria-pressed="false" data-r="Friendly and helpful staff at MUSIC HOUSE, Puri.">Helpful staff</button>
+<button type="button" aria-pressed="false" data-r="I liked the sound system products at MUSIC HOUSE, Puri.">Good products</button>
+<button type="button" aria-pressed="false" data-r="Good service at MUSIC HOUSE, Puri. My experience was smooth.">Good service</button>
+<button type="button" aria-pressed="false" data-r="I got clear guidance at MUSIC HOUSE, Puri.">Clear guidance</button>
 </div>
-<p class="hint">Select the number of stars that reflects your experience.</p>
+<textarea id="text" aria-label="Your review" placeholder="Tap an option above or write your own"></textarea>
+<button type="button" class="btn" id="google">Review on Google</button>
+<p id="status" role="status">Your text will be copied. On Google, choose your stars, paste and post.</p>
 </section>
-
-<section class="panel">
-<p class="section-title">2. Choose a review (optional)</p>
-<div class="presets" id="presets">
-<button class="preset" type="button" aria-pressed="true">Excellent service and friendly staff. I had a great experience at MUSIC HOUSE.</button>
-<button class="preset" type="button" aria-pressed="false">Good collection of speakers and sound systems at reasonable prices.</button>
-<button class="preset" type="button" aria-pressed="false">The staff explained the products clearly and helped me choose the right one.</button>
-<button class="preset" type="button" aria-pressed="false">Good product range and helpful customer service. Recommended.</button>
-<button class="preset" type="button" aria-pressed="false">A pleasant shopping experience at MUSIC HOUSE, Puri.</button>
-</div>
-<div class="actions">
-<button class="action secondary" id="copyBtn" type="button">Copy selected review</button>
-<button class="action primary" id="googleBtn" type="button">Continue to Google Review</button>
-</div>
-<p class="note">Your selected text will be copied first. On Google, paste it if you wish, check your rating and submit the review yourself. Nothing is posted automatically.</p>
-<div id="status" aria-live="polite"></div>
-</section>
-
-<section class="panel">
-<p class="section-title">Follow MUSIC HOUSE</p>
-<div class="social">
-<a href="https://www.instagram.com/musichouse.puri/" target="_blank" rel="noopener">Open Instagram Profile</a>
-</div>
-<p class="note">Tap Follow on Instagram to follow our page. Instagram requires you to confirm the follow yourself.</p>
-</section>
-<footer>
-<strong>MUSIC HOUSE</strong><br>
-BALAGANDI, GRAND ROAD, NEAR MAJANA JAGA, PURI – 752001
-</footer>
+<a class="btn insta" href="https://www.instagram.com/musichouse.puri/" target="_blank" rel="noopener">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" stroke="none"/></svg>
+Follow on Instagram</a>
+<footer>Balagandi, Grand Road, Near Majana Jaga, Puri – 752001<br><a href="https://maps.app.goo.gl/Tuv9bQrDE9oo7yYm6" target="_blank" rel="noopener">View on Google Maps</a></footer>
 </main>
 <script>
-const googleUrl = "https://maps.app.goo.gl/Tuv9bQrDE9oo7yYm6";
-let selectedReview = document.querySelector(".preset").textContent.trim();
-const statusEl = document.getElementById("status");
-
-document.querySelectorAll(".preset").forEach(button => {
-  button.addEventListener("click", () => {
-    document.querySelectorAll(".preset").forEach(item => item.setAttribute("aria-pressed","false"));
-    button.setAttribute("aria-pressed","true");
-    selectedReview = button.textContent.trim();
-    statusEl.textContent = "Review selected. You can copy it or continue to Google.";
-  });
-});
-
-document.querySelectorAll(".star").forEach(button => {
-  button.addEventListener("click", () => {
-    const rating = Number(button.dataset.rating);
-    document.querySelectorAll(".star").forEach(item => {
-      const active = Number(item.dataset.rating) <= rating;
-      item.setAttribute("aria-pressed", active ? "true" : "false");
-      item.textContent = active ? "★" : "☆";
-    });
-    statusEl.textContent = rating + " star" + (rating === 1 ? "" : "s") + " selected here. Please choose the same rating on Google.";
-  });
-});
-
-async function copyReview() {
-  try {
-    await navigator.clipboard.writeText(selectedReview);
-    statusEl.textContent = "Review copied. Paste it on Google if it reflects your experience.";
-    return true;
-  } catch (e) {
-    const temp = document.createElement("textarea");
-    temp.value = selectedReview;
-    temp.style.position = "fixed";
-    temp.style.opacity = "0";
-    document.body.appendChild(temp);
-    temp.select();
-    const ok = document.execCommand("copy");
-    temp.remove();
-    statusEl.textContent = ok ? "Review copied. Paste it on Google if it reflects your experience." : "Please select and copy the review text manually.";
-    return ok;
-  }
-}
-document.getElementById("copyBtn").addEventListener("click", copyReview);
-document.getElementById("googleBtn").addEventListener("click", async () => {
-  await copyReview();
-  window.location.href = googleUrl;
-});
+var box=document.getElementById('text'),st=document.getElementById('status'),chips=document.querySelectorAll('.chips button');
+chips.forEach(function(b){b.onclick=function(){
+ chips.forEach(function(x){x.setAttribute('aria-pressed',x===b)});box.value=b.dataset.r}});
+document.getElementById('google').onclick=function(){
+ var btn=this,t=box.value.trim();
+ if(t){
+  var ok=false;box.select();try{ok=document.execCommand('copy')}catch(e){}box.blur();btn.focus({preventScroll:true});
+  var yes=function(){st.textContent='✓ Copied. On Google, choose your stars, paste and post.'},no=function(){st.textContent='Could not copy. Press and hold your text to copy it.'};
+  if(ok)yes();else if(navigator.clipboard)navigator.clipboard.writeText(t).then(yes,no);else no();
+ }
+ window.open('https://maps.app.goo.gl/Tuv9bQrDE9oo7yYm6','_blank','noopener');
+};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script>
 </body>
 </html>
