@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mh-review-v2';
+const CACHE_NAME = 'mh-review-v3';
 const ASSETS = [
   './',
   './index.html',
